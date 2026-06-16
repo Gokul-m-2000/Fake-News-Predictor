@@ -19,7 +19,7 @@ with open("backend/saved_models/vectorizer.pkl", "rb") as f:
  #Google Fact Check API
 import os
 
-API_KEY = os.getenv("GOOGLE_API_KEY")
+GOOGLE_FACT_CHECK_API_KEY = os.getenv("GOOGLE_API_KEY")
 FACT_CHECK_URL = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
 
 def check_fact_with_google(query):
