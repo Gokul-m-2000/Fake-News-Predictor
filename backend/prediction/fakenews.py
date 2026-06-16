@@ -17,7 +17,9 @@ with open("backend/saved_models/vectorizer.pkl", "rb") as f:
     vectorizer = pickle.load(f)
 
  #Google Fact Check API
-GOOGLE_FACT_CHECK_API_KEY = "AIzaSyCCxYQAXyznpcVkx9WNXTZehtcnzAgI58E"  # Don't expose your key publicly
+import os
+
+API_KEY = os.getenv("GOOGLE_API_KEY")
 FACT_CHECK_URL = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
 
 def check_fact_with_google(query):

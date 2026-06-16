@@ -23,7 +23,10 @@ distilbert_model = DistilBertForSequenceClassification.from_pretrained("saved_mo
 tokenizer = DistilBertTokenizer.from_pretrained("saved_models/fake_news_distilbert")
 
 # Google Fact Check API key
-FACT_CHECK_API_KEY = "AIzaSyCCxYQAXyznpcVkx9WNXTZehtcnzAgI58E"
+#Google Fact Check API
+import os
+
+FACT_CHECK_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 # === Text Utilities ===
 def preprocess_input(text):
