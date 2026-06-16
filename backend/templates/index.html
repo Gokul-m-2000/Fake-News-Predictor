@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake News Detection</title>
+</head>
+<body>
+  <h1>Fake News Detection System</h1>
+  <form id="predictionForm">
+    <textarea id="newsText" rows="6" cols="60" placeholder="Enter news text here..."></textarea><br>
+    <button type="submit">Predict</button>
+  </form>
+  <h2 id="result"></h2>
+  <script>
+    document.getElementById("predictionForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      let text = document.getElementById("newsText").value;
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+      });
+      const data = await response.json();
+      document.getElementById("result").innerText = "Prediction: " + data.prediction;
+    });
+  </script>
+</body>
+</html>

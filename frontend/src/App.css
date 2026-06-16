@@ -1,0 +1,19 @@
+.App {
+  text-align: center;
+  font-family: sans-serif;
+  padding: 40px;
+}
+
+textarea {
+  width: 80%;
+  max-width: 500px;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
